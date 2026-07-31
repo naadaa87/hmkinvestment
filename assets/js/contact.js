@@ -52,7 +52,7 @@
   }
 
   function buildBody(data) {
-    var lines = ['HMK홀딩스 지분투자 문의', '─────────────────────────────', ''];
+    var lines = ['HMK 홀딩스그룹 지분투자 문의', '─────────────────────────────', ''];
     Object.keys(LABELS).forEach(function (key) {
       var v = (data[key] || '').trim();
       if (!v) return;

@@ -1,128 +1,83 @@
-# HMK홀딩스 지분투자 IR 홈페이지
+# HMK 홀딩스그룹 — 지분투자 제안 홈페이지
 
-HMK홀딩스 지분투자 제안(IR Proposal)을 웹으로 옮긴 정적 사이트입니다.
-빌드 도구 없이 HTML · CSS · JavaScript 파일만으로 동작하므로, GitHub에 올린 뒤
-Cloudflare Pages에 연결하면 바로 배포됩니다.
+최종본 지분투자 제안서(2026)를 바탕으로 만든 정적 웹사이트입니다.
+빌드 도구 없이 순수 HTML / CSS / JS로만 구성되어 있어, 폴더를 그대로 올리면 바로 동작합니다.
 
----
+## 페이지 구성 (7페이지 + 404)
 
-## 1. 파일 구성
-
-```
-├── index.html          홈 — 제안 요약, 사업 뼈대, 주요 수치
-├── business.html       사업 모델 — 자산 순환 구조, 매장 경제성, 앵커 자산, 제도 근거
-├── investment.html     투자 제안 — 딜 구성, SPC 참여, 모집자 보상안, 진행 절차
-├── returns.html        수익 구조 — 배당 추산, 증자 설계, 증자 후 지분 구조
-├── sto.html            STO 로드맵 — 연도별 발행 계획, 타임라인, 법적 요건
-├── contact.html        문의 · 미팅 요청 — 신청 양식, 담당자 안내, FAQ, 법적 고지
-├── 404.html            없는 주소로 들어왔을 때 보이는 페이지
-├── assets/
-│   ├── css/style.css   전체 스타일
-│   ├── js/site.js      메뉴, 스크롤 등장 효과, 숫자 카운트, 그래프, FAQ
-│   ├── js/contact.js   문의 양식 처리
-│   └── img/            로고, 파비콘
-├── _headers            Cloudflare Pages 보안·캐시 헤더
-├── robots.txt          검색엔진 수집 차단 (대외비 자료)
-└── .gitignore
-```
-
----
-
-## 2. GitHub에 올리기
-
-터미널에서 이 폴더로 이동한 뒤 아래 순서대로 실행합니다.
-
-```bash
-git init
-git add .
-git commit -m "HMK홀딩스 지분투자 IR 홈페이지"
-git branch -M main
-git remote add origin https://github.com/{계정명}/{저장소명}.git
-git push -u origin main
-```
-
-GitHub 웹에서 새 저장소를 만들 때는 **Private(비공개)** 를 권장합니다. 대외비 자료입니다.
-
----
-
-## 3. Cloudflare Pages에 연결하기
-
-1. Cloudflare 대시보드 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**
-2. 위에서 만든 GitHub 저장소를 선택
-3. 빌드 설정을 아래처럼 넣습니다.
-
-| 항목 | 값 |
+| 파일 | 내용 |
 |---|---|
-| Framework preset | **None** |
-| Build command | **비워 둠** |
-| Build output directory | **/** |
-| Root directory | **비워 둠** |
+| `index.html` | 홈 — 제안 요약, 회장 인사말 발췌, 회사 개요, 보유물건, 주요 수치 |
+| `company.html` | 회사소개 · 핵심인력 — 회장 인사말 전문(사진), 회사 개요, 5개 본부 조직도, 인력 프로필 8명 |
+| `business.html` | 사업 소개 — 보유물건 3건 상세, AI 소싱 구조, 공유창고 시장·건축법·매장 컨셉, 임대 구조 |
+| `sto.html` | 토큰증권 — 법제화 일정, 발행가치 산정, 하나증권 협업, 발행 로드맵 |
+| `returns.html` | 수익 구조 — 매장 경제성, 5개년 재무, 증자 설계, 지분 구조, 배당 추산 |
+| `investment.html` | 투자 제안 — 40억/12% 조건, 참여 방식 4가지 제안, 소액 Vehicle 구조, 진행 절차 |
+| `contact.html` | 문의 · 미팅 요청 — 문의 폼, FAQ 9개 |
+| `404.html` | 잘못된 주소 안내 |
 
-4. **Save and Deploy** 를 누르면 1~2분 안에 `{프로젝트명}.pages.dev` 주소로 열립니다.
-5. 이후 GitHub에 push할 때마다 자동으로 다시 배포됩니다.
+이미지(`assets/img/`)의 회장님 사진, 인물 사진, 물건·매장 사진, 로고는 모두 최종본 PDF에서 추출한 것입니다.
 
-### 도메인 연결
-Pages 프로젝트 → **Custom domains** → **Set up a domain** 에서 원하는 주소를 연결합니다.
+## GitHub에 올리기
 
-### 비밀번호로 접근 제한하기 (권장)
-대외비 자료라면 Cloudflare **Zero Trust → Access → Applications** 에서 해당 도메인을 등록하고
-허용할 이메일 주소만 지정하면, 지정된 사람만 열람할 수 있습니다.
+1. GitHub에서 새 저장소를 만듭니다. **투자자 대상 대외비 자료이므로 Private 저장소를 권장합니다.**
+2. 이 폴더의 내용 전체를 저장소 루트에 업로드합니다.
+   - 웹에서 올리는 경우: 저장소 페이지 → `Add file` → `Upload files` → 폴더 안의 파일·폴더를 모두 끌어다 놓기 → `Commit changes`
+   - 명령어로 올리는 경우:
+     ```bash
+     git init
+     git add .
+     git commit -m "HMK 지분투자 제안 사이트"
+     git branch -M main
+     git remote add origin https://github.com/<계정명>/<저장소명>.git
+     git push -u origin main
+     ```
 
----
+## Cloudflare Pages로 배포하기
 
-## 4. 문의 양식 동작 방식
+1. [Cloudflare 대시보드](https://dash.cloudflare.com) → `Workers & Pages` → `Create` → `Pages` → `Connect to Git`
+2. 위에서 만든 GitHub 저장소를 선택합니다.
+3. 빌드 설정은 아래처럼 **모두 비워 두거나 기본값**으로 둡니다.
+   - Framework preset: `None`
+   - Build command: (비움)
+   - Build output directory: `/`
+4. `Save and Deploy`를 누르면 `https://<프로젝트명>.pages.dev` 주소가 만들어집니다.
+5. 회사 도메인을 연결하려면 프로젝트의 `Custom domains`에서 추가하면 됩니다.
 
-기본 설정에서는 방문자가 **문의 보내기**를 누르면 메일 프로그램이 열리면서
-작성한 내용이 그대로 담긴 메일이 `csj@hmkholdings.com` 앞으로 만들어집니다.
-서버가 필요 없어 Cloudflare Pages에서 바로 동작합니다.
+### 열람 제한 (권장)
 
-### 메일 프로그램 없이 바로 접수받고 싶다면
+투자자에게만 보여 주는 자료라면 Cloudflare **Zero Trust → Access**로 접근 제한을 걸 수 있습니다.
+`pages.dev` 주소(또는 커스텀 도메인)에 Access 애플리케이션을 만들고,
+이메일 OTP 방식으로 허용할 투자자 이메일만 등록하면 그 외에는 열람이 차단됩니다. 무료 플랜으로도 가능합니다.
 
-`assets/js/contact.js` 파일 맨 위의 설정만 바꾸면 됩니다.
+또한 모든 페이지에 `noindex` 메타태그가 들어 있어 검색엔진 노출은 기본적으로 차단되어 있습니다.
 
-```javascript
-var CONFIG = {
-  FORM_ENDPOINT: '',                        // ← 여기에 폼 주소를 넣습니다
-  CONTACT_EMAIL: 'csj@hmkholdings.com'
-};
+## 문의 폼 동작 방식
+
+- 기본 상태에서는 서버 없이 동작합니다. `문의 보내기`를 누르면 방문자의 메일 프로그램이 열리고,
+  작성 내용이 담긴 메일이 `csj@hmkholdings.com` 앞으로 만들어집니다.
+- 화면에서 바로 접수되게 하려면 [Formspree](https://formspree.io) 등에서 폼 주소를 발급받아
+  `assets/js/contact.js` 상단의 `FORM_ENDPOINT` 값에 붙여넣기만 하면 됩니다.
+
+## 자주 하는 수정
+
+- **연락처 변경**: 전체 파일에서 `csj@hmkholdings.com`, `최시준`을 찾아 바꾸기 하면 됩니다.
+- **색상 변경**: `assets/css/style.css` 맨 위 `:root`의 `--orange`(#E76D27) 값을 바꾸면 사이트 전체에 적용됩니다.
+- **수치 변경**: 각 페이지의 숫자는 화면 표시 텍스트와 `data-count` 속성(카운트업 애니메이션용)에 함께 들어 있는 곳이 있으니 두 군데를 같이 바꿔 주세요.
+- **로고 교체**: `assets/img/logo-color.png`(밝은 배경용), `logo-white.png`(어두운 배경용)를 같은 파일명으로 덮어쓰면 됩니다.
+
+## 폴더 구조
+
 ```
-
-무료로 쓸 수 있는 서비스 두 가지입니다.
-
-**Formspree** — https://formspree.io
-1. 가입 후 New Form 생성, 받을 메일 주소로 `csj@hmkholdings.com` 입력
-2. 발급된 주소(`https://formspree.io/f/xxxxxxxx`)를 `FORM_ENDPOINT` 에 붙여넣기
-
-**Web3Forms** — https://web3forms.com
-1. 메일 주소만 입력하면 Access Key 발급
-2. `FORM_ENDPOINT` 에 `https://api.web3forms.com/submit` 을 넣고,
-   `contact.js` 의 `body: JSON.stringify({ ... })` 안에 `access_key: '발급받은키'` 를 추가
-
-설정을 마치면 방문자 화면에서 바로 접수 완료 메시지가 뜨고, 메일로 내용이 전달됩니다.
-
----
-
-## 5. 내용 수정할 때
-
-- **연락처 바꾸기** — 각 HTML 파일에서 `csj@hmkholdings.com` 과 `최시준 상무` 를 찾아 바꿉니다.
-- **색상 바꾸기** — `assets/css/style.css` 맨 위 `:root` 의 `--orange`, `--ink` 값을 수정합니다.
-- **로고 교체** — `assets/img/logo-color.png` 파일을 같은 이름으로 덮어씁니다.
-- **숫자 수정** — 각 페이지의 `data-count` 값과 화면에 보이는 글자를 함께 바꿔야 합니다.
-  (예: `<b data-count="719" data-suffix="억">719억</b>`)
-
----
-
-## 6. 로컬에서 미리 보기
-
-```bash
-python3 -m http.server 8000
+hmk-ir/
+├── index.html · company.html · business.html · sto.html
+├── returns.html · investment.html · contact.html · 404.html
+├── assets/
+│   ├── css/style.css        # 전체 스타일 (브랜드 컬러 #E76D27)
+│   ├── js/site.js           # 메뉴 · 스크롤 등장 · 차트 애니메이션
+│   ├── js/contact.js        # 문의 폼 (FORM_ENDPOINT 설정)
+│   └── img/                 # 로고 · 회장님 사진 · 인물 · 물건 · 매장 이미지
+├── _headers                 # Cloudflare Pages 보안 헤더
+├── robots.txt               # 검색엔진 수집 차단
+└── README.md
 ```
-
-브라우저에서 `http://localhost:8000` 으로 접속하면 확인할 수 있습니다.
-
----
-
-## 참고
-
-본 사이트에 기재된 수익률·배당률·재무 추정치는 사업계획 기준 예시이며 실제 결과를 보장하지 않습니다.
-자세한 내용은 각 페이지 하단의 법적 고지를 확인해 주세요.
