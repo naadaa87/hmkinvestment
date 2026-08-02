@@ -739,3 +739,101 @@ table { border-collapse: collapse; width: 100%; }
 .card--ink .klist li { color: #B9C6DB; }
 .klist--3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 26px; }
 @media (max-width: 900px) { .klist--3 { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   v3 — 상세 제안서(54p) 반영 컴포넌트
+   ========================================================================== */
+
+/* ---------- 물건 히어로 배너 ---------- */
+.phero { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 340px; display: flex; align-items: flex-end; box-shadow: var(--shadow-m); }
+.phero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,20,36,.15) 0%, rgba(11,20,36,.35) 45%, rgba(11,20,36,.86) 100%); }
+.phero__in { position: relative; z-index: 1; padding: 34px 36px; color: #fff; width: 100%; }
+.phero__tag { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--orange-soft); margin-bottom: 10px; }
+.phero__nm { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+.phero__loc { font-size: 14.5px; color: #C7D0DE; margin-top: 8px; }
+.phero__stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 20px; }
+.phero__stats .s b { display: block; font-size: clamp(15px, 1.7vw, 20px); font-weight: 800; letter-spacing: -.02em; }
+.phero__stats .s.hl b { color: var(--orange-soft); }
+.phero__stats .s span { display: block; font-size: 11.5px; color: #AAB6C7; margin-top: 5px; line-height: 1.4; }
+
+/* ---------- 입지 강점 2열 그리드 ---------- */
+.locgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; }
+.locgrid__col > h4 { font-size: 13px; font-weight: 800; letter-spacing: .04em; color: var(--orange); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--orange-line); }
+.locitem { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 11px 0; align-items: start; }
+.locitem + .locitem { border-top: 1px solid var(--line); }
+.locitem__n { width: 24px; height: 24px; border-radius: 7px; background: var(--orange-tint); color: var(--orange); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.locitem b { display: block; font-size: 14.5px; color: var(--ink); }
+.locitem span { display: block; font-size: 13px; color: var(--text-2); margin-top: 3px; line-height: 1.55; }
+
+/* ---------- 스텝(가로 프로세스 · 번호형) ---------- */
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 16px; position: relative; }
+.step__n { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--orange); margin-bottom: 10px; }
+.step h4 { font-size: 15.5px; margin: 0 0 8px; }
+.step p { font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
+.step--on { background: var(--ink); border-color: var(--ink); }
+.step--on .step__n { color: var(--orange-soft); }
+.step--on h4 { color: #fff; }
+.step--on p { color: #AEBCD2; }
+
+/* ---------- 유닛 모듈화 비교 ---------- */
+.unitcmp { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0 10px; align-items: center; }
+.unitcmp__box { text-align: center; border-radius: var(--radius); padding: 26px 20px; }
+.unitcmp__box--base { background: var(--paper-2); border: 1px solid var(--line); }
+.unitcmp__box--hmk { background: var(--orange); color: #fff; }
+.unitcmp__box small { display: block; font-size: 13px; margin-bottom: 8px; font-weight: 700; }
+.unitcmp__box--base small { color: var(--muted); }
+.unitcmp__box--hmk small { color: rgba(255,255,255,.85); }
+.unitcmp__box b { display: block; font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.unitcmp__box span { display: block; font-size: 13.5px; margin-top: 8px; }
+.unitcmp__box--base span { color: var(--text-2); }
+.unitcmp__box--hmk span { color: rgba(255,255,255,.9); }
+.unitcmp__x { font-size: 15px; font-weight: 800; color: var(--orange); text-align: center; }
+
+/* ---------- 비교표: 강조 열 ---------- */
+.tbl tbody tr.is-hmk { background: var(--orange-tint); }
+.tbl tbody tr.is-hmk th, .tbl tbody tr.is-hmk td { color: var(--orange); font-weight: 800; }
+.tbl thead th.col-hmk { background: var(--orange); }
+
+/* ---------- 배지 행(작은 통계 스트립) ---------- */
+.badges { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.badge { background: var(--paper-2); border: 1px solid var(--paper-3); border-radius: var(--radius); padding: 18px 16px; text-align: center; }
+.badge b { display: block; font-size: clamp(18px, 2.2vw, 25px); font-weight: 800; color: var(--orange); letter-spacing: -.02em; }
+.badge span { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 6px; line-height: 1.45; }
+
+/* ---------- 갤러리(3~5장 자동) ---------- */
+.gal { display: grid; gap: 12px; }
+.gal--3 { grid-template-columns: repeat(3, 1fr); }
+.gal--4 { grid-template-columns: repeat(4, 1fr); }
+.gal figure { margin: 0; }
+.gal img { width: 100%; aspect-ratio: 16/11; object-fit: cover; border-radius: var(--radius-sm); display: block; }
+.gal figcaption { font-size: 12px; color: var(--muted); margin-top: 7px; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1024px) {
+  .phero__stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+  .badges { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+  .gal--4 { grid-template-columns: repeat(2, 1fr); }
+  .gal--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .locgrid { grid-template-columns: 1fr; gap: 4px; }
+  .unitcmp { grid-template-columns: 1fr; gap: 12px; }
+  .unitcmp__x { display: none; }
+  .phero__stats { grid-template-columns: 1fr 1fr; }
+  .steps, .badges, .gal--3, .gal--4 { grid-template-columns: 1fr; }
+}
+
+/* v3 company 보강 */
+.org-top { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.org-top__node { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 16px 30px; }
+.org-top__node .chip { background: rgba(255,255,255,.16); color: #fff; }
+.org-top__node .chip--ink { background: var(--orange); }
+.org-top__node b { font-size: 18px; }
+.org-top__sub { font-size: 11.5px; font-weight: 600; color: #AEBCD2; letter-spacing: 0; }
+.org__card .chip { margin-bottom: 4px; }
+.pcard__edu { font-size: 13px; color: var(--orange); font-weight: 700; margin: 2px 0 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.pcard__career { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+@media (max-width: 720px) { .org-top { flex-direction: column; align-items: stretch; } }

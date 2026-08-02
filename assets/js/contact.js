@@ -15,7 +15,7 @@
      ========================================================================= */
   var CONFIG = {
     FORM_ENDPOINT: '',
-    CONTACT_EMAIL: 'csj@hmkholdings.com'
+    CONTACT_EMAIL: 'contact@hmkholdings.com'
   };
 
   var form = document.getElementById('irForm');
